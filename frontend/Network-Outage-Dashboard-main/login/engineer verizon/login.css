@@ -1,0 +1,369 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow-x: hidden;
+
+  background: url("") no-repeat center center fixed;
+  background-size: cover;  /* makes the image cover full screen */
+  position: relative;
+}
+
+.container {
+  background: #fff;
+  border-radius: 10px;
+  width: 768px;
+  max-width: 100%;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0px 14px 28px rgba(0,0,0,0.25),
+              0px 10px 10px rgba(0,0,0,0.22);
+}
+.wrapper {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+.signin {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+.signup {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+form {
+  background: #ede9e9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 50px;
+  height: 100%;
+  text-align: center;
+}
+h1 {
+  font-weight: bold;
+}
+span {
+  font-size: 12px;
+  margin: 10px 0;
+}
+input {
+  background-color: hsl(0, 50%, 98%);
+  border: none;
+  margin: 8px 0;
+  padding: 12px 15px;
+  width: 100%;
+}
+button {
+  border-radius: 20px;
+  border: 1px solid #f95c30;
+  background-color: hsl(180, 10%, 90%);
+  color: hsl(0, 8%, 10%);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 12px 45px;
+  margin-top: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 0.3s;
+}
+button:hover {
+  transform: scale(1.05);
+}
+a {
+  font-size: 12px;
+  margin-top: 10px;
+  color: #333;
+  text-decoration: none;
+}
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 100;
+  transition: transform 0.6s ease-in-out;
+}
+.overlay {
+  background: linear-gradient(to right, hsl(0, 96%, 46%), hsl(18, 80%, 43%));
+  background-size: cover;
+  color: #fff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+.overlay-panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 80px; /* ✅ moved more right */
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+}
+.overlay-left {
+  transform: translateX(-5%);
+}
+.overlay-right {
+  right: 0;
+}
+.container.right-panel-active .signin {
+  transform: translateX(100%);
+}
+.container.right-panel-active .signup {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+}
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+.container.right-panel-active .overlay {
+  transform: translateX(50%);
+}
+button.click {
+  background: transparent;
+  border: 1px solid #fff;
+}
+
+/* === Popup === */
+.reset-popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.popup-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+.popup-content input {
+  margin: 10px 0;
+  padding: 10px;
+  width: 100%;
+}
+.popup-content button {
+  margin: 10px;
+  background-color: #f74b5a;
+}
+#resetMessage {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+#resetMessage.success { color: green; }
+#resetMessage.error   { color: red; }
+
+/* ==== Container for both login panels ==== */
+.container {
+  background: hsl(314, 30%, 92%);
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25), 
+              0 10px 10px rgba(0,0,0,0.22);
+  position: relative;
+  overflow: hidden;
+  width: 768px;
+  max-width: 100%;
+  min-height: 480px;
+}
+
+/* ==== Two panels side by side ==== */
+.wrapper {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+/* Engineer (left side) */
+.signin {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+
+/* Admin (right side) */
+.signup {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* ==== Overlay (background with text/buttons) ==== */
+.overlay-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.overlay {
+  background: #e39292;
+  background: linear-gradient(to right, #E10014,#B95319, hsla(7, 97%, 46%, 0.886));
+  color: hsl(0, 38%, 94%);
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+/* ==== When Admin login is active ==== */
+.container.right-panel-active .signin {
+  transform: translateX(100%);
+}
+
+.container.right-panel-active .signup {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+}
+
+.container.right-panel-active .overlay-container {
+  transform: translateX(-100%);
+}
+/* Make Engineer Login / Admin Login heading bigger */
+form h1 {
+  font-size: 28px;   /* bigger text */
+  margin-bottom: 15px;  /* gap below heading */
+}
+
+/* Make "Use your credentials" text a bit bigger */
+form span {
+  font-size: 16px;   /* increase size */
+  margin-bottom: 21px;  /* more gap below */
+}
+
+
+/* Overlay heading */
+.overlay-panel h1 {
+  margin-bottom: 20px;   /* gap below heading */
+  font-size: 28px;       /* bigger size */
+  white-space: nowrap;   /* keep in one line */
+}
+
+/* Overlay description text */
+.overlay-panel p {
+  margin-bottom: 25px;   /* gap below paragraph */
+  font-size: 16px;       /* increase text size */
+}
+
+/* Overlay button */
+.overlay-panel button {
+  margin-top: 10px;      /* little gap above button */
+  font-size: 14px;       /* bigger button text */
+}
+
+.overlay-panel h1 {
+  white-space: nowrap;  /* keeps text in one line */
+}
+
+.forgot-link {
+  display: block;
+  width: 100%;         /* take full width inside form */
+  text-align: right;   /* push text to right */
+  margin-top: 10px;
+  font-size: 14px;
+  color: hsl(240, 3%, 12%);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.forgot-link:hover {
+  color: rgb(22, 13, 185);
+  text-decoration: underline;
+}
+
+/* Engineer Login button (portal side) */
+#sgnin {
+  white-space: nowrap;   /* keep text in one line */
+  font-size: 16px;       /* text size */
+  color: white;          /* text color */
+}
+
+#sgnin:hover {
+  color: rgb(232, 232, 227);         /* hover color */
+}
+
+/* Admin Login button (portal side) */
+#sgnup {
+  white-space: nowrap;
+  font-size: 16px;
+  color: white;
+}
+
+#sgnup:hover {
+  color: rgb(232, 232, 227);
+}
+
+/* From Uiverse.io by barisdogansutcu */
+.uiverse-btn {
+  padding: 10px 20px;       /* smaller height and width */
+  border-radius: 20px;       /* slightly less round */
+  cursor: pointer;
+  border: 2px solid hsl(11, 80%, 48%);
+  background-color: white;
+  box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 13px;           /* smaller text */
+  font-weight: bold;
+  transition: all 0.5s ease;
+}
+
+.uiverse-btn:hover {
+  letter-spacing: 3px;
+  background-color: hsl(13, 80%, 48%);
+  color: hsl(0, 0%, 100%);
+  box-shadow: rgb(220, 44, 24) 0px 7px 29px 0px;
+  border-color: hsl(12, 80%, 48%);
+}
+
+
+
+.uiverse-btn:active {
+  letter-spacing: 3px;
+  background-color: hsl(3, 80%, 48%);
+  color: hsl(0, 0%, 100%);
+  box-shadow: rgb(220, 63, 24) 0px 0px 0px 0px;
+  transform: translateY(3px);
+  transition: 100ms;
+}

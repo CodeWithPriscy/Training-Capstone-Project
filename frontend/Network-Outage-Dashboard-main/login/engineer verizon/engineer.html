@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Engineer Dashboard</title>
+  <link rel="stylesheet" href="engineer.css">
+<!-- Example: Poppins (modern professional look) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<!-- OR Example: Pacifico (handwritten logo-style look) -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="navbar">
+    <div class="navbar-left">Connexes</div>
+    <div class="navbar-right">
+      <a href="#" onclick="showAssigned()">
+        <i class="fa-solid fa-clipboard-check"></i> Assigned Work
+      </a>
+      <a href="#" onclick="showHistory()">
+        <i class="fa-solid fa-clock-rotate-left"></i> History
+      </a>
+      <a href="#" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <div class="content" id="mainContent">
+    <div class="welcome">Welcome, Engineer <span id="engName"></span>!</div>
+    <div class="quote">"Keep pushing forward, success is near!"</div>
+    <button class="btn-work" onclick="showAssigned()">Ready to Work?</button>
+  </div>
+
+  <script src="engineer.js"></script>
+</body>
+</html>
